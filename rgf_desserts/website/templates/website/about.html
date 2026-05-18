@@ -1,0 +1,79 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block title %}About Us | RGF Confection's{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+        <h1>About RGF Confection's</h1>
+        <p>Our story, our mission, our passion</p>
+    </div>
+</section>
+
+<section class="section about-section">
+    <div class="about-content">
+
+        <div class="about-block">
+            <h2>Welcome to Sweet Delights 🍰</h2>
+            <p>At RGF Confection's, we're passionate about creating unforgettable dessert experiences that bring people together. Our story began with a simple yet powerful idea: to spread joy, one sweet treat at a time.</p>
+        </div>
+
+        <div class="about-block">
+            <h2>Our Founders' Story</h2>
+            <p>Meet <strong>Ruth Darlene</strong> and <strong>Giodyll</strong> — the husband-and-wife duo behind RGF Confection's. <strong>R</strong> for Ruth, <strong>G</strong> for Giodyll, and <strong>F</strong> for Family — the first letters of their names form their business name: <strong>"RGF Confection's."</strong></p>
+            <p>Growing up, they shared a love for baking and experimenting with new recipes. After years of perfecting their craft, they decided to turn their passion into a career. In 2020, they launched RGF Confection's, a dessert buffet company dedicated to providing exceptional treats and exceptional service.</p>
+        </div>
+
+        <div class="about-block">
+            <h2>Our Mission</h2>
+            <p>Our mission is to create memorable dessert experiences that exceed our customers' expectations. We believe that every occasion, big or small, deserves a sweet celebration. Whether it's a wedding, birthday, corporate event, or simply a Tuesday — we're committed to delivering mouthwatering desserts that delight the senses and bring people together.</p>
+        </div>
+
+        <div class="about-values">
+            <h2>Our Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <span class="value-icon">⭐</span>
+                    <h3>Quality</h3>
+                    <p>We use only the freshest ingredients and time-tested recipes to ensure every bite is a delight.</p>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">🎨</span>
+                    <h3>Creativity</h3>
+                    <p>Always pushing boundaries — from unique flavor combinations to stunning presentations.</p>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">❤️</span>
+                    <h3>Customer Love</h3>
+                    <p>Exceptional service, tailored to each client's needs and preferences.</p>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">🤝</span>
+                    <h3>Community</h3>
+                    <p>We believe dessert has the power to bring people together and support our local community.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-block">
+            <h2>What We Offer</h2>
+            <ul class="offer-list">
+                <li>✔ Customizable dessert buffets for any occasion</li>
+                <li>✔ Expert event planning and coordination</li>
+                <li>✔ Unique and delicious dessert creations</li>
+                <li>✔ Exceptional customer service and attention to detail</li>
+            </ul>
+        </div>
+
+        <div class="about-cta">
+            <h2>Get in Touch</h2>
+            <p>Ready to indulge in the sweet life? Contact us to learn more about our services or schedule a consultation.</p>
+            <a href="{% url 'contact' %}" class="btn btn-primary">Contact Us</a>
+            <a href="{% url 'packages' %}" class="btn btn-outline">View Packages</a>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

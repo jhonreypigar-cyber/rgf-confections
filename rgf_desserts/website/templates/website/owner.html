@@ -1,0 +1,28 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block title %}Owner | RGF Confection's{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+        <h1>Meet the Owner</h1>
+    </div>
+</section>
+
+<section class="section owner-section">
+    <div class="owner-profile">
+        <div class="owner-photo-wrap">
+            <img src="{% static 'images/owner.jpg' %}" alt="Ruth Darlene Pigar" onerror="this.src='https://via.placeholder.com/400x400/bb5114/fff?text=RGF'">
+        </div>
+        <div class="owner-bio">
+            <h2>Ruth Darlene Pigar</h2>
+            <p class="owner-title">Founder & Owner — RGF Confection's</p>
+            <p>Ruth Darlene is the founder and owner of RGF Confection's. With a passion for sweet treats and a vision to create a unique dessert experience, she has brought her dream to life. With over 10 years of experience in the food industry, Ruth Darlene has curated a menu that will satisfy any sweet tooth.</p>
+            <p>Her love for desserts started at a young age, and she has spent years perfecting her craft. She believes that desserts have the power to bring people together and create lasting memories. At RGF Confection's, Ruth Darlene's goal is to provide a warm and welcoming atmosphere where friends and family can gather to indulge in their favorite treats.</p>
+            <a href="{% url 'about' %}" class="btn btn-primary">Our Full Story</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

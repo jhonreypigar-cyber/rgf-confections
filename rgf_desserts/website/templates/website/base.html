@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}RGF Confection's{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="{% url 'home' %}" class="nav-logo">
+            <span class="logo-text">RGF</span>
+            <span class="logo-sub">Confection's</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}class="active"{% endif %}>Home</a></li>
+            <li><a href="{% url 'gallery' %}" {% if request.resolver_match.url_name == 'gallery' %}class="active"{% endif %}>Gallery</a></li>
+            <li><a href="{% url 'packages' %}" {% if request.resolver_match.url_name == 'packages' %}class="active"{% endif %}>Packages</a></li>
+            <li><a href="{% url 'reviews' %}" {% if request.resolver_match.url_name == 'reviews' %}class="active"{% endif %}>Reviews</a></li>
+            <li><a href="{% url 'contact' %}" {% if request.resolver_match.url_name == 'contact' %}class="active"{% endif %}>Contact</a></li>
+            {% if user.is_authenticated and user.is_staff %}
+            <li><a href="{% url 'dashboard' %}" class="nav-dashboard">Dashboard</a></li>
+            <li><a href="{% url 'owner_logout' %}" class="nav-logout">Logout</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>
+
+<main>
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <h3>RGF Confection's</h3>
+            <p>Sweetening every celebration since 2020</p>
+        </div>
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'packages' %}">Packages</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><a href="{% url 'about' %}">About Us</a></li>
+            </ul>
+        </div>
+        <div class="footer-social">
+            <h4>Follow Us</h4>
+            <div class="social-links">
+                <a href="https://www.facebook.com/RGFDESSERTS" target="_blank" class="social-btn fb">Facebook</a>
+                <a href="https://www.instagram.com/cakeartbyruth" target="_blank" class="social-btn ig">Instagram</a>
+                <a href="https://www.tiktok.com/@ruthdarleneduronp" target="_blank" class="social-btn tt">TikTok</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 RGF Confection's. All rights reserved.</p>
+        <a href="{% url 'owner_login' %}" class="owner-login-link">Owner Login</a>
+    </div>
+</footer>
+
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

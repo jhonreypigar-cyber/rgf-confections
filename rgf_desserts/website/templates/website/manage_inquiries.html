@@ -1,0 +1,56 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block title %}Inquiries | RGF Confection's{% endblock %}
+
+{% block content %}
+<section class="dashboard-page">
+    <div class="dashboard-header">
+        <h1>Client Inquiries</h1>
+        <p>All inquiry messages from potential clients</p>
+        <a href="{% url 'dashboard' %}" class="btn btn-outline btn-sm">← Back to Dashboard</a>
+    </div>
+
+    {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+
+    {% if inquiries %}
+    <div class="inquiries-list">
+        {% for inq in inquiries %}
+        <div class="inquiry-card">
+            <div class="inquiry-card-header">
+                <div>
+                    <h3>{{ inq.name }}</h3>
+                    <span class="inquiry-pkg">{{ inq.package }}</span>
+                </div>
+                <div class="inquiry-meta">
+                    <span>{{ inq.created_at|date:"M d, Y g:i A" }}</span>
+                    <a href="{% url 'delete_inquiry' inq.pk %}" class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete this inquiry from {{ inq.name }}?')">Delete</a>
+                </div>
+            </div>
+            <div class="inquiry-card-body">
+                <div class="inquiry-contact">
+                    <p>📧 <a href="mailto:{{ inq.email }}">{{ inq.email }}</a></p>
+                    <p>📱 {{ inq.phone }}</p>
+                    {% if inq.event_date %}<p>📅 Event Date: {{ inq.event_date|date:"F d, Y" }}</p>{% endif %}
+                </div>
+                <div class="inquiry-message">
+                    <strong>Message:</strong>
+                    <p>{{ inq.message }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>🎉 No inquiries yet. Share your website to start receiving bookings!</p>
+    </div>
+    {% endif %}
+
+</section>
+{% endblock %}

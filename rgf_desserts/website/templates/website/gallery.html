@@ -1,0 +1,41 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block title %}Gallery | RGF Confection's{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+        <h1>Our Gallery</h1>
+        <p>A look at our sweet creations</p>
+    </div>
+</section>
+
+<section class="section">
+    {% if images %}
+    <div class="gallery-masonry">
+        {% for img in images %}
+        <div class="gallery-item">
+            <img src="{{ img.image.url }}" alt="{{ img.title }}">
+            {% if img.title %}<div class="gallery-overlay"><p>{{ img.title }}</p></div>{% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <!-- Static gallery from original images -->
+    <div class="gallery-masonry">
+        {% for img in static_images %}
+        <div class="gallery-item">
+            <img src="{% static 'images/'|add:img|add:'.jpg' %}" alt="Dessert creation" onerror="this.parentElement.style.display='none'">
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="section-cta" style="margin-top: 3rem;">
+        <p>Want a setup like these? Let's make it happen!</p>
+        <a href="{% url 'contact' %}" class="btn btn-primary">Book Now</a>
+    </div>
+</section>
+{% endblock %}

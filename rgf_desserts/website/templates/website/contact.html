@@ -1,0 +1,88 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block title %}Contact Us | RGF Confection's{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+        <h1>Contact & Book Us</h1>
+        <p>Send an inquiry and we'll get back to you soon</p>
+    </div>
+</section>
+
+<section class="section contact-section">
+    <div class="contact-wrapper">
+
+        <!-- Inquiry Form -->
+        <div class="contact-form-box">
+            <h2>Send an Inquiry</h2>
+            <p>Fill out the form below and we'll reach out to discuss your event.</p>
+            <form method="POST" class="inquiry-form">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                    <p class="field-error">{{ field.errors|join:", " }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary btn-full">Send Inquiry</button>
+            </form>
+        </div>
+
+        <!-- Social Links -->
+        <div class="contact-info-box">
+            <h2>Follow & Connect</h2>
+            <p>Reach us on social media or check out our work.</p>
+
+            <div class="social-cards">
+                <a href="https://www.facebook.com/RGFDESSERTS" target="_blank" class="social-card fb-card">
+                    <img src="{% static 'images/fbb.png' %}" alt="Facebook Page" onerror="this.style.display='none'">
+                    <div>
+                        <strong>Facebook Page</strong>
+                        <span>@RGFDESSERTS</span>
+                    </div>
+                </a>
+                <a href="https://www.facebook.com/rdarlenepigar" target="_blank" class="social-card fb-card">
+                    <img src="{% static 'images/fbb.png' %}" alt="Facebook Personal" onerror="this.style.display='none'">
+                    <div>
+                        <strong>Facebook</strong>
+                        <span>Ruth Darlene Pigar</span>
+                    </div>
+                </a>
+                <a href="https://www.instagram.com/cakeartbyruth" target="_blank" class="social-card ig-card">
+                    <img src="{% static 'images/ig.png' %}" alt="Instagram" onerror="this.style.display='none'">
+                    <div>
+                        <strong>Instagram</strong>
+                        <span>@cakeartbyruth</span>
+                    </div>
+                </a>
+                <a href="https://www.tiktok.com/@ruthdarleneduronp" target="_blank" class="social-card tt-card">
+                    <img src="{% static 'images/tiktok1.png' %}" alt="TikTok" onerror="this.style.display='none'">
+                    <div>
+                        <strong>TikTok</strong>
+                        <span>@ruthdarleneduronp</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="contact-note">
+                <h3>📅 Booking Notes</h3>
+                <ul>
+                    <li>We serve Alangalang and surrounding areas in Eastern Visayas</li>
+                    <li>Advance booking of at least 2 weeks is recommended</li>
+                    <li>Custom packages available on request</li>
+                    <li>We reply within 24 hours</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

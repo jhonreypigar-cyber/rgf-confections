@@ -1,0 +1,107 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | RGF Confection's{% endblock %}
+
+{% block content %}
+<section class="dashboard-page">
+    <div class="dashboard-header">
+        <h1>Owner Dashboard</h1>
+        <p>Welcome back, <strong>{{ user.get_full_name|default:user.username }}</strong></p>
+    </div>
+
+    {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">📬</div>
+            <div class="stat-info">
+                <h3>{{ total_inquiries }}</h3>
+                <p>Total Inquiries</p>
+            </div>
+        </div>
+        <div class="stat-card {% if unread_inquiries > 0 %}stat-card--alert{% endif %}">
+            <div class="stat-icon">🔔</div>
+            <div class="stat-info">
+                <h3>{{ unread_inquiries }}</h3>
+                <p>Unread Inquiries</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🖼️</div>
+            <div class="stat-info">
+                <h3>{{ total_gallery }}</h3>
+                <p>Gallery Images</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="dashboard-actions">
+        <a href="{% url 'manage_inquiries' %}" class="action-card">
+            <span>📋</span>
+            <strong>Manage Inquiries</strong>
+            <p>View and respond to client inquiries</p>
+        </a>
+        <a href="{% url 'manage_gallery' %}" class="action-card">
+            <span>📸</span>
+            <strong>Manage Gallery</strong>
+            <p>Upload and manage dessert photos</p>
+        </a>
+        <a href="/admin/" class="action-card">
+            <span>⚙️</span>
+            <strong>Admin Panel</strong>
+            <p>Full site administration</p>
+        </a>
+        <a href="{% url 'home' %}" class="action-card">
+            <span>🌐</span>
+            <strong>View Website</strong>
+            <p>See the public website</p>
+        </a>
+    </div>
+
+    <!-- Recent Inquiries -->
+    <div class="dashboard-section">
+        <div class="section-title-row">
+            <h2>Recent Inquiries</h2>
+            <a href="{% url 'manage_inquiries' %}" class="btn btn-outline btn-sm">View All</a>
+        </div>
+        {% if recent_inquiries %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Package</th>
+                        <th>Event Date</th>
+                        <th>Received</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for inq in recent_inquiries %}
+                    <tr>
+                        <td>{{ inq.name }}</td>
+                        <td>{{ inq.package }}</td>
+                        <td>{{ inq.event_date|default:"—" }}</td>
+                        <td>{{ inq.created_at|date:"M d, Y" }}</td>
+                        <td><span class="badge {% if inq.is_read %}badge-read{% else %}badge-new{% endif %}">
+                            {% if inq.is_read %}Read{% else %}New{% endif %}
+                        </span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="empty-msg">No inquiries yet.</p>
+        {% endif %}
+    </div>
+
+</section>
+{% endblock %}

@@ -1,0 +1,145 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block title %}RGF Confection's | Dessert Buffet{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <p class="hero-tagline">Welcome to RGF Confection's</p>
+        <h1 class="hero-title">Book Your Dream<br>Dessert Buffet Today</h1>
+        <p class="hero-subtitle">What you think is what you get — nothing is impossible to us.<br>
+        Birthdays · Baptismals · Debuts · Weddings · Corporate Events</p>
+        <div class="hero-buttons">
+            <a href="{% url 'packages' %}" class="btn btn-primary">View Packages</a>
+            <a href="{% url 'contact' %}" class="btn btn-outline">Book Now</a>
+        </div>
+    </div>
+    <div class="hero-scroll">&#8595; Scroll</div>
+</section>
+
+<!-- Featured Packages Preview -->
+<section class="section packages-preview">
+    <div class="section-header">
+        <h2>Our Dessert Packages</h2>
+        <p>Budget-friendly packages for all occasions</p>
+    </div>
+    <div class="packages-grid">
+        <div class="package-card">
+            <div class="package-badge">Most Popular</div>
+            <div class="package-icon">🧁</div>
+            <h3>Package A</h3>
+            <p class="package-price">₱4,500</p>
+            <ul class="package-highlights">
+                <li>1 Customized Themed Cake</li>
+                <li>1 Dozen Themed Cake Pops</li>
+                <li>1 Dozen Themed Cakesicles</li>
+                <li>4 Varieties of Cupcakes</li>
+            </ul>
+            <a href="{% url 'packages' %}#package-a" class="btn btn-card">See Details</a>
+        </div>
+        <div class="package-card package-card--featured">
+            <div class="package-badge">Best Value</div>
+            <div class="package-icon">🍫</div>
+            <h3>Package B</h3>
+            <p class="package-price">₱6,500</p>
+            <ul class="package-highlights">
+                <li>Everything in Package A</li>
+                <li>Brownies & Cheese Bars</li>
+                <li>Revel Bars</li>
+                <li>Chocolate Fountain</li>
+            </ul>
+            <a href="{% url 'packages' %}#package-b" class="btn btn-card">See Details</a>
+        </div>
+        <div class="package-card">
+            <div class="package-badge">Premium</div>
+            <div class="package-icon">🎂</div>
+            <h3>Package C</h3>
+            <p class="package-price">₱8,300</p>
+            <ul class="package-highlights">
+                <li>Everything in Package B</li>
+                <li>50 Glasses Shooters</li>
+                <li>Donut Wall or Tarts</li>
+                <li>Wooden Easel with Banner</li>
+            </ul>
+            <a href="{% url 'packages' %}#package-c" class="btn btn-card">See Details</a>
+        </div>
+    </div>
+    <div class="section-cta">
+        <a href="{% url 'packages' %}" class="btn btn-primary">View All Packages</a>
+    </div>
+</section>
+
+<!-- Gallery Preview -->
+{% if featured_images %}
+<section class="section gallery-preview">
+    <div class="section-header">
+        <h2>Our Sweet Creations</h2>
+        <p>See our latest dessert buffet setups</p>
+    </div>
+    <div class="gallery-grid">
+        {% for img in featured_images %}
+        <div class="gallery-item">
+            <img src="{{ img.image.url }}" alt="{{ img.title }}">
+            {% if img.title %}<p class="gallery-caption">{{ img.title }}</p>{% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    <div class="section-cta">
+        <a href="{% url 'gallery' %}" class="btn btn-outline">View Full Gallery</a>
+    </div>
+</section>
+{% endif %}
+
+<!-- Reviews Preview -->
+{% if reviews %}
+<section class="section reviews-preview">
+    <div class="section-header">
+        <h2>What Our Clients Say</h2>
+        <p>Real feedback from happy customers</p>
+    </div>
+    <div class="reviews-grid">
+        {% for review in reviews %}
+        <div class="review-card">
+            {% if review.photo %}
+            <img src="{{ review.photo.url }}" alt="{{ review.customer_name }}" class="review-photo">
+            {% endif %}
+            <blockquote>"{{ review.review_text|truncatewords:40 }}"</blockquote>
+            <p class="review-author">— {{ review.customer_name }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="section-cta">
+        <a href="{% url 'reviews' %}" class="btn btn-outline">Read All Reviews</a>
+    </div>
+</section>
+{% endif %}
+
+<!-- About / Owner Teaser -->
+<section class="section about-teaser">
+    <div class="about-teaser-content">
+        <div class="about-teaser-text">
+            <h2>Meet the Founder</h2>
+            <p>Ruth Darlene Pigar is the heart behind RGF Confection's — a dessert buffet company born from a love of baking and a dream to sweeten every celebration.</p>
+            <p>Together with Giodyll, the <strong>R</strong>uth, <strong>G</strong>iodyll, and <strong>F</strong>amily story began in 2020 and has been growing ever since.</p>
+            <a href="{% url 'about' %}" class="btn btn-primary">Our Story</a>
+        </div>
+        <div class="about-teaser-img">
+            <img src="{% static 'images/owner.jpg' %}" alt="Ruth Darlene Pigar" onerror="this.style.display='none'">
+        </div>
+    </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="cta-banner">
+    <div class="cta-content">
+        <h2>Ready to sweeten your next event?</h2>
+        <p>Send us a message and we'll help plan your perfect dessert buffet.</p>
+        <a href="{% url 'contact' %}" class="btn btn-primary">Send an Inquiry</a>
+    </div>
+</section>
+
+{% endblock %}

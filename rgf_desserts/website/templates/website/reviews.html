@@ -1,0 +1,80 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block title %}Reviews | RGF Confection's{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+        <h1>Customer Reviews</h1>
+        <p>What our clients say about us</p>
+    </div>
+</section>
+
+<section class="section">
+    {% if reviews %}
+    <div class="reviews-full-grid">
+        {% for review in reviews %}
+        <div class="review-card-full">
+            {% if review.photo %}
+            <div class="review-img-wrap">
+                <img src="{{ review.photo.url }}" alt="{{ review.customer_name }}">
+            </div>
+            {% endif %}
+            <div class="review-body">
+                <blockquote>"{{ review.review_text }}"</blockquote>
+                <p class="review-author">— {{ review.customer_name }}</p>
+                <p class="review-date">{{ review.created_at|date:"F Y" }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <!-- Static reviews from original site -->
+    <div class="reviews-full-grid">
+        <div class="review-card-full">
+            <div class="review-img-wrap">
+                <img src="{% static 'images/review1.jpg' %}" alt="Review" onerror="this.style.display='none'">
+            </div>
+            <div class="review-body">
+                <blockquote>"Thank you po! Enjoy hin duro he han iyo dessert buffet, grabe karasa hit iyo cupcakes, specially an cakepops and cakesicles! Satisfied kami hin duro. Thank you po again."</blockquote>
+                <p class="review-author">— Raineir Ace Merelos Cordero</p>
+            </div>
+        </div>
+        <div class="review-card-full">
+            <div class="review-img-wrap">
+                <img src="{% static 'images/review2.jpg' %}" alt="Review" onerror="this.style.display='none'">
+            </div>
+            <div class="review-body">
+                <blockquote>"Thank you so much mam and the whole team for the delicious pica-pica and cake, and also for the beautiful dessert buffet set-up. Truly it exceeded my imagination and expectations. I am so grateful to have you as one of my suppliers of this event. See you again on our next journey of celebration!"</blockquote>
+                <p class="review-author">— Ailene Pepito Caratao</p>
+            </div>
+        </div>
+        <div class="review-card-full">
+            <div class="review-img-wrap">
+                <img src="{% static 'images/review3.jpg' %}" alt="Review" onerror="this.style.display='none'">
+            </div>
+            <div class="review-body">
+                <blockquote>"Naubos po tanan, ng enjoy an amun mga bisita, marasa dw po an mga cupcakes. Actually mga co-teacher ko nangayo hin contact number nimo. Thank you super mahusay an design, set up ngan han food!"</blockquote>
+                <p class="review-author">— Michelle Moralida</p>
+            </div>
+        </div>
+        <div class="review-card-full">
+            <div class="review-img-wrap">
+                <img src="{% static 'images/review4.jpg' %}" alt="Review" onerror="this.style.display='none'">
+            </div>
+            <div class="review-body">
+                <blockquote>"Thank you so much Ma'am Ruth Darlene Pigar for the yummy cake and desserts. Highly recommended!"</blockquote>
+                <p class="review-author">— Bi Bing</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="section-cta">
+        <p>Had a great experience? We'd love to hear from you!</p>
+        <a href="{% url 'contact' %}" class="btn btn-primary">Contact Us</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,146 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block title %}Packages | RGF Confection's{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+        <h1>Our Dessert Packages</h1>
+        <p>Budget-friendly packages for all occasions</p>
+    </div>
+</section>
+
+<section class="section packages-intro">
+    <div class="intro-box">
+        <h2>Lively up your party with our sweets corner! 🎉</h2>
+        <p>Budget-friendly Dessert Buffet Packages for all occasions including <strong>Birthdays, Baptismals, Debuts, Weddings and Corporate Events.</strong><br>
+        Picture perfect themed setup at reasonably low rates. <strong>Book now!</strong></p>
+    </div>
+
+    <div class="inclusions-box">
+        <h3>✨ All Packages Include:</h3>
+        <ul class="inclusions-list">
+            <li>✔ Table with Skirting or Pedestals</li>
+            <li>✔ Themed Backdrop, Color Motif and Styling</li>
+            <li>✔ Multi-color or Single Color Spotlight</li>
+            <li>✔ Personalized / Themed Desserts and Pastries</li>
+            <li>✔ Styro Caption for Backdrop</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Package A -->
+<section class="section package-section" id="package-a">
+    <div class="package-detail-card">
+        <div class="package-detail-header pkg-a">
+            <div class="pkg-label">Package A</div>
+            <div class="pkg-price">₱4,500</div>
+        </div>
+        <div class="package-detail-body">
+            <div class="pkg-images">
+                <img src="{% static 'images/b2.jpg' %}" alt="Package A" onerror="this.style.display='none'">
+                <img src="{% static 'images/b3.jpg' %}" alt="Package A" onerror="this.style.display='none'">
+            </div>
+            <div class="pkg-items">
+                <h3>What's Included:</h3>
+                <ul>
+                    <li>✔ 1 Customized Themed Cake <em>(separate price)</em></li>
+                    <li>✔ 1 Dozen Themed Cake Pops</li>
+                    <li>✔ 1 Dozen Themed Cakesicles</li>
+                    <li>✔ 1 Dozen Themed Vanilla Butter Cupcakes</li>
+                    <li>✔ 1 Dozen Themed Chocomoist Cupcakes</li>
+                    <li>✔ 1 Dozen Red Velvet Mini Cupcakes</li>
+                    <li>✔ 1 Dozen Mini Carrot Cupcakes</li>
+                </ul>
+                <a href="{% url 'contact' %}" class="btn btn-primary">Book Package A</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Package B -->
+<section class="section package-section" id="package-b">
+    <div class="package-detail-card">
+        <div class="package-detail-header pkg-b">
+            <div class="pkg-label">Package B</div>
+            <div class="pkg-price">₱6,500</div>
+        </div>
+        <div class="package-detail-body">
+            <div class="pkg-images">
+                <img src="{% static 'images/b4.jpg' %}" alt="Package B" onerror="this.style.display='none'">
+                <img src="{% static 'images/b5.jpg' %}" alt="Package B" onerror="this.style.display='none'">
+            </div>
+            <div class="pkg-items">
+                <h3>What's Included:</h3>
+                <ul>
+                    <li>✔ 1 Customized Themed Cake <em>(separate price)</em></li>
+                    <li>✔ 1 Dozen Themed Cake Pops</li>
+                    <li>✔ 1 Dozen Themed Cakesicles</li>
+                    <li>✔ 1 Dozen Themed Vanilla Butter Cupcakes</li>
+                    <li>✔ 1 Dozen Themed Chocomoist Cupcakes</li>
+                    <li>✔ 1 Dozen Red Velvet Mini Cupcakes</li>
+                    <li>✔ 1 Dozen Mini Carrot Cupcakes</li>
+                    <li>✔ 2 Dozen Brownies</li>
+                    <li>✔ 1 Dozen Cheese Bars</li>
+                    <li>✔ 2 Dozen Revel Bars</li>
+                    <li>✔ Chocolate Fountain and Finger Foods</li>
+                </ul>
+                <a href="{% url 'contact' %}" class="btn btn-primary">Book Package B</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Package C -->
+<section class="section package-section" id="package-c">
+    <div class="package-detail-card">
+        <div class="package-detail-header pkg-c">
+            <div class="pkg-label">Package C</div>
+            <div class="pkg-price">₱8,300</div>
+        </div>
+        <div class="package-detail-body">
+            <div class="pkg-images">
+                <img src="{% static 'images/b6.jpg' %}" alt="Package C" onerror="this.style.display='none'">
+                <img src="{% static 'images/b7.jpg' %}" alt="Package C" onerror="this.style.display='none'">
+            </div>
+            <div class="pkg-items">
+                <h3>What's Included:</h3>
+                <ul>
+                    <li>✔ 1 Customized Themed Cake <em>(separate price)</em></li>
+                    <li>✔ 1 Dozen Themed Cake Pops</li>
+                    <li>✔ 1 Dozen Themed Cakesicles</li>
+                    <li>✔ 1 Dozen Themed Vanilla Butter Cupcakes</li>
+                    <li>✔ 1 Dozen Chocomoist Cupcakes</li>
+                    <li>✔ 1 Dozen Red Velvet Mini Cupcakes</li>
+                    <li>✔ 1 Dozen Mini Carrot Cupcakes</li>
+                    <li>✔ 2 Dozen Brownies</li>
+                    <li>✔ 2 Dozen Cheese Bars</li>
+                    <li>✔ 2 Dozen Revel Bars</li>
+                    <li>✔ 50 Glasses Shooters</li>
+                    <li>✔ Donut Wall or Choco Cashew Caramel Tarts</li>
+                    <li>✔ Chocolate Fountain and Finger Foods</li>
+                    <li>✔ Personalized Wooden Easel with Banner</li>
+                </ul>
+                <a href="{% url 'contact' %}" class="btn btn-primary">Book Package C</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Add-ons -->
+<section class="section addons-section">
+    <div class="addons-card">
+        <h2>🍮 Add-ons Available</h2>
+        <ul class="addons-list">
+            <li>✔ 30 pcs Choco Cashew Caramel Tart</li>
+            <li>✔ 25 Glasses Cheesecakes</li>
+        </ul>
+        <p class="addons-note">Contact us to customize your package or ask about other add-ons!</p>
+        <a href="{% url 'contact' %}" class="btn btn-outline">Ask for Custom Quote</a>
+    </div>
+</section>
+
+{% endblock %}

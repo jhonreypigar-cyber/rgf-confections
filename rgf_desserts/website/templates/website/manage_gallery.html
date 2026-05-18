@@ -1,0 +1,65 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block title %}Gallery Management | RGF Confection's{% endblock %}
+
+{% block content %}
+<section class="dashboard-page">
+    <div class="dashboard-header">
+        <h1>Manage Gallery</h1>
+        <p>Upload and manage your dessert photos</p>
+        <a href="{% url 'dashboard' %}" class="btn btn-outline btn-sm">← Back to Dashboard</a>
+    </div>
+
+    {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+
+    <!-- Upload Form -->
+    <div class="upload-card">
+        <h2>Upload New Photo</h2>
+        <form method="POST" enctype="multipart/form-data" class="upload-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="title">Image Title (optional)</label>
+                <input type="text" id="title" name="title" class="form-input" placeholder="e.g. Birthday Setup 2024">
+            </div>
+            <div class="form-group">
+                <label for="image">Select Image</label>
+                <input type="file" id="image" name="image" class="form-input" accept="image/*" required>
+            </div>
+            <div class="form-group form-check">
+                <input type="checkbox" id="is_featured" name="is_featured">
+                <label for="is_featured">Feature this image on the homepage</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Upload Photo</button>
+        </form>
+    </div>
+
+    <!-- Existing Images -->
+    <div class="dashboard-section">
+        <h2>Uploaded Photos ({{ images.count }})</h2>
+        {% if images %}
+        <div class="gallery-manage-grid">
+            {% for img in images %}
+            <div class="gallery-manage-item">
+                <img src="{{ img.image.url }}" alt="{{ img.title }}">
+                <div class="gallery-manage-info">
+                    <p>{{ img.title|default:"Untitled" }}</p>
+                    {% if img.is_featured %}<span class="badge badge-featured">⭐ Featured</span>{% endif %}
+                    <p class="gallery-date">{{ img.uploaded_at|date:"M d, Y" }}</p>
+                </div>
+                <a href="{% url 'delete_gallery_image' img.pk %}" class="btn btn-danger btn-sm"
+                   onclick="return confirm('Delete this image?')">Delete</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty-msg">No images uploaded yet.</p>
+        {% endif %}
+    </div>
+
+</section>
+{% endblock %}
